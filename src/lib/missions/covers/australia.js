@@ -1,7 +1,8 @@
 // Cover art for the ten Australia wide series and the season finale
 // (gathering.js) (missions/series/tiger.js,
 // mahogany.js, catalpa.js, minmin.js, opal.js, tunnels.js, canberra.js,
-// panther.js, hawkesbury.js and nugget.js). They share one layout: a sky,
+// panther.js, hawkesbury.js and nugget.js), plus The Maheno Postcard and
+// The Staircase Tide. They share one layout: a sky,
 // a glow, layered hills, the series' own landmark, and the runner in
 // silhouette with a rim of the series colour. Drawn with the helpers
 // covers.js passes in, on its 300 by 375 canvas.
@@ -137,6 +138,20 @@ const maheno = scene({
     + '<g transform="rotate(-14 236 140)"><rect x="214" y="126" width="44" height="30" rx="2" fill="#FFF6E2"/><path d="M220 134 h20 M220 140 h26 M220 146 h16" stroke="#C9A97A" stroke-width="2"/><rect x="246" y="130" width="8" height="9" fill="#E5484D"/></g>',
 })
 
+// The Staircase Tide: an open air picture garden in Broome at dusk, a jet
+// coming in low over the screen, and the full moon laying steps on the bay
+const staircase = scene({
+  sky: [[0, '#1A1030'], [0.45, '#5A2E5E'], [0.78, '#E8743B'], [1, '#FFC27A']], glow: '#FFE9B8', sun: [236, 168, 26], stars: 24,
+  hills: [], ground: [292, '#B8502A'], rim: '#E8743B',
+  mark: () => '<rect x="0" y="236" width="300" height="56" fill="#3A2448"/>'
+    + [0, 1, 2, 3, 4].map((i) => `<rect x="${222 + i * 3 - i * i}" y="${244 + i * 10}" width="${18 + i * 6}" height="3" rx="1.5" fill="#FFE2A0" opacity="${0.9 - i * 0.12}"/>`).join('')
+    + '<rect x="40" y="196" width="120" height="64" fill="#F4EAD8"/><rect x="34" y="190" width="132" height="6" fill="#2A1A20"/><rect x="44" y="260" width="6" height="34" fill="#2A1A20"/><rect x="150" y="260" width="6" height="34" fill="#2A1A20"/>'
+    + [300, 312, 324].map((y) => `<rect x="16" y="${y}" width="190" height="5" rx="2" fill="#4A2416"/>`).join('')
+    + '<path d="M60 112 l52 -6 l8 -6 l6 4 l-6 6 l-24 4 l-12 14 l-6 0 l6 -14 l-24 2 l-6 6 l-4 0 l2 -8 Z" fill="#1A1030"/>'
+    + '<path d="M262 300 q-4 -60 6 -110" stroke="#2A1A20" stroke-width="5" fill="none"/><path d="M268 190 q-24 -4 -38 12 M268 190 q22 -8 30 8 M268 190 q-10 -18 -30 -18 M268 190 q14 -16 28 -12" stroke="#2A1A20" stroke-width="4" fill="none" stroke-linecap="round"/>',
+  runner: [112, 360, true],
+})
+
 export const COVERS = [
   { saga: 'tiger', draw: tiger },
   { saga: 'mahogany', draw: mahogany },
@@ -151,4 +166,5 @@ export const COVERS = [
   { saga: 'gathering', draw: gathering },
   { saga: 'yourpatch', draw: yourpatch },
   { saga: 'maheno', draw: maheno },
+  { saga: 'staircase', draw: staircase },
 ]
