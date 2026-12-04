@@ -29,7 +29,7 @@ import { createSoundscape, intensityFor, STINGS } from './soundscape.js'
 import { MADE_SCORE } from '../storyMaker/core.js'
 import { listenFor, stopListening as stopMic, canListen, primeListening, optionsPrompt } from './listen.js'
 import { loadBuffer, createRunMusic } from './recorded.js'
-import { CHASE_TRACK, AMBIENCE } from './library.js'
+import { CHASE_TRACK, THEME_TRACK, AMBIENCE } from './library.js'
 
 let stopWatch = null
 let announcer = null
@@ -329,7 +329,7 @@ function startScape(saga) {
   // your own Spotify music takes the place of the score
   const music = !spotifyOn()
   const recorded = { ambience: (n) => loadBuffer(ctx, 'ambience', n), track: (id) => loadBuffer(ctx, 'track', id), sfx: (id) => loadBuffer(ctx, 'sfx', id) }
-  const s = createSoundscape(ctx, out, { score: saga.score, music, seed: Date.now() % 9973, recorded, chase: music ? CHASE_TRACK[saga.id] : null })
+  const s = createSoundscape(ctx, out, { score: saga.score, music, seed: Date.now() % 9973, recorded, chase: music ? CHASE_TRACK[saga.id] : null, theme: music ? THEME_TRACK[saga.id] : null })
   s.start()
   return s
 }

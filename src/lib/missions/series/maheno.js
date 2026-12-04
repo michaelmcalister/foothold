@@ -287,4 +287,21 @@ export const CAST = {
 
 export const LOOK = { accent: '#F2A93B', deep: '#0E2A3A', tag: 'Road trip mystery' }
 
-export const LIBRARY = { ambience: {}, sfx: {}, tracks: {} }
+export const LIBRARY = {
+  ambience: {},
+  sfx: {},
+  tracks: {
+    'maheno-theme': {
+      title: 'Postcards North',
+      prompt: 'Original warm and uplifting instrumental for a sunny Queensland coastal road trip: bright fingerpicked acoustic guitar, gentle ukulele, soft shaker and brushed drums, warm upright bass, a hopeful piano melody with light strings swelling in, nostalgic and joyful, about 100 bpm, steady all the way through with no big ending so it loops. No vocals.',
+      seconds: 120,
+    },
+    'maheno-chase': {
+      title: 'Seventy Five Mile Run',
+      prompt: 'Original upbeat Australian surf rock instrumental for running: a driving twangy electric guitar riff with spring reverb, punchy drums, rolling bass, handclaps and tambourine, sunny, cheeky and energetic, about 150 bpm, steady all the way through so it loops. No vocals.',
+      seconds: 90,
+    },
+  },
+  theme: 'maheno-theme',
+  chase: 'maheno-chase',
+}

@@ -519,6 +519,12 @@ describe('seasons, hot spots and crests', () => {
   })
 
   it('softens held ground once at the start of a season, in the hourly cron', async () => {
+    // a few days before a season ends, so the ground is still held when the next one starts (whatever today's date)
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(nextSeason(seasonFor(Date.now())).startsAt - 5 * 86400000)
+    try { await softensOnce() } finally { vi.useRealTimers() }
+  })
+  async function softensOnce() {
     await fight()
     const before = new Map(env.DB.db.prepare('SELECT h3, strength, wild_at FROM cells').all().map((r) => [r.h3, r]))
     // The first run only notes the season under way
@@ -539,7 +545,7 @@ describe('seasons, hot spots and crests', () => {
     const snap = JSON.stringify(env.DB.db.prepare('SELECT h3, strength FROM cells ORDER BY h3').all())
     expect((await runCron(env, at + 3600000)).softened).toBe(0)
     expect(JSON.stringify(env.DB.db.prepare('SELECT h3, strength FROM cells ORDER BY h3').all())).toBe(snap)
-  })
+  }
 })
 
 describe('personal bests and strongholds', () => {

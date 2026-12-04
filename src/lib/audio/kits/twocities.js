@@ -39,7 +39,7 @@ const stings = {
       noise(ctx, out, t, { attack: 0.001, decay: 0.08, peak: 0.4, filter: { type: 'highpass', freq: 1800 } })
       noise(ctx, out, t + 0.03, { attack: 0.003, decay: 0.6, peak: 0.25, filter: { type: 'lowpass', freq: 3000, to: 250, time: 0.6 } })
       tone(ctx, out, t + 0.05, { freq: 58, glideTo: 28, glideTime: 2, attack: 0.005, decay: 2.4, peak: 0.4 })
-      noise(ctx, out, t + 0.6, { attack: 1.2, hold: 1.4, decay: 1.0, peak: 0.12, filter: { type: 'highpass', freq: 2500 } })
+      noise(ctx, out, t + 0.6, { attack: 1.2, hold: 1.4, decay: 1.0, peak: 0.035, filter: { type: 'bandpass', freq: 1400, q: 0.7 } })
       noise(ctx, out, t + 0.6, { attack: 1.0, hold: 1.4, decay: 1.0, peak: 0.08, filter: { type: 'lowpass', freq: 500 } })
       return t + 4.1
     },

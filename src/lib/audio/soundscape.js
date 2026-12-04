@@ -1034,7 +1034,7 @@ export function playNote(ctx, out, t, n) {
 /** Whether a beat's fx can play: a synthesised sting, or a recorded cue with a sting stand-in. Pure. */
 export const canSting = (name) => !!(STINGS[name] || (SFX[name]?.sting && STINGS[SFX[name].sting]))
 
-export function createSoundscape(ctx, out, { score = null, seed = 7, music = true, recorded = null, chase = null } = {}) {
+export function createSoundscape(ctx, out, { score = null, seed = 7, music = true, recorded = null, chase = null, theme = null } = {}) {
   const r = rng(seed)
   const master = ctx.createGain()
   master.gain.value = 1
@@ -1089,6 +1089,8 @@ export function createSoundscape(ctx, out, { score = null, seed = 7, music = tru
   let recScene = null // which scene it belongs to
   let chaseBuf = null
   let chaseLoop = null
+  let themeBuf = null // a series' own music bed: it plays under the story instead of the synthesised score
+  let themeLoop = null
 
   let scene = null
   let sceneName = null
@@ -1136,7 +1138,12 @@ export function createSoundscape(ctx, out, { score = null, seed = 7, music = tru
       }
       chaseUpTo = until
     }
-    if (music && score) {
+    // the recorded theme: quietly under the story once the title music is done, never with the chase
+    if (themeBuf && !themeLoop && !chaseLoop && now >= quietUntil) {
+      themeLoop = loopBuffer(ctx, musicBus, themeBuf, { level: 0.42, fadeIn: 4, from: 0 })
+      logTest('Music', `theme · recorded track/${theme}.mp3`)
+    }
+    if (music && score && !themeBuf) {
       if (finaleUntil && now > finaleUntil) { intensity = 0; finaleUntil = 0 }
       if (nextStepAt < now) nextStepAt = Math.max(now + 0.05, quietUntil)
       while (nextStepAt < until && nextStepAt >= quietUntil && !chaseLoop) {
@@ -1155,6 +1162,7 @@ export function createSoundscape(ctx, out, { score = null, seed = 7, music = tru
       tick()
       timer = setInterval(tick, 250)
       if (recorded && chase) recorded.track(chase).then((b) => { chaseBuf = b }).catch(() => {})
+      if (recorded && theme) recorded.track(theme).then((b) => { themeBuf = b }).catch(() => {})
       // the recorded one-shots, for the sounds that move around you
       // (only the map's: each story asks for its own with preload, so a run doesn't fetch every recording there is)
       api.preload(Object.values(NEARBY).flatMap((l) => l.map((a) => a.name)))
@@ -1187,7 +1195,7 @@ export function createSoundscape(ctx, out, { score = null, seed = 7, music = tru
       intensity = Math.max(0, Math.min(3, n | 0))
       if (intensity === 3) finaleUntil = ctx.currentTime + 14
       // the chase music comes in for a surge and goes when it ends
-      if (intensity === 2 && was !== 2 && chaseBuf && !chaseLoop) { chaseLoop = loopBuffer(ctx, chaseBus, chaseBuf, { level: 1, fadeIn: 1.5, from: 0 }); logTest('Music', `chase · recorded track/${chase}.mp3`) }
+      if (intensity === 2 && was !== 2 && chaseBuf && !chaseLoop) { themeLoop?.stop(1.5); themeLoop = null; chaseLoop = loopBuffer(ctx, chaseBus, chaseBuf, { level: 1, fadeIn: 1.5, from: 0 }); logTest('Music', `chase · recorded track/${chase}.mp3`) }
       if (intensity !== 2 && chaseLoop) { chaseLoop.stop(3); chaseLoop = null; nextStepAt = ctx.currentTime + 3 }
     },
     get state() { return { scene: sceneName, intensity, ducked } },
@@ -1283,6 +1291,8 @@ export function createSoundscape(ctx, out, { score = null, seed = 7, music = tru
       scene?.stop(t, fade)
       recLoop?.stop(fade)
       chaseLoop?.stop(fade)
+      themeLoop?.stop(fade)
+      themeLoop = null
       setTimeout(() => { try { radioBus.disconnect() } catch { /* gone */ } }, (fade + 0.5) * 1000)
       scene = null
       recLoop = null

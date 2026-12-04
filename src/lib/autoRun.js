@@ -15,6 +15,7 @@ import { testLog, logTest } from './audio/testLog.js'
 import { audio } from './audio/settings.js'
 import { distance } from './engine/geo.js'
 import { report } from './monitoring.js'
+import { isIOSApp } from './native.js'
 
 export const auto = reactive({ on: false, note: '' })
 
@@ -25,6 +26,20 @@ const ASK_TAP_MS = 6000 // time to tap an answer before the first one is picked
 const MAX_M = 25000
 const START_MS = 20000 // how long the story has to get going
 const STUCK_MS = 45000 // a sound this long is probably stuck
+const QUIET_MS = 75000 // nothing said or played for this long: the story has stalled
+
+// Never spoken lines or what the mic heard: step and sound names only
+const SAFE = new Set(['Start', 'Problem', 'Scene', 'Music', 'Passing', 'Effect', 'App', 'Radio'])
+
+/** Tell us where a play through stopped (the story, the device and the last steps and sounds). */
+let reports = 0
+function reportStall(what) {
+  if (++reports > 3) return // enough to see what happened, without filling Sentry
+  const view = missionLive.value
+  const where = `${view?.id || 'no story'}, chapter ${view?.chapter || '?'}, ${isIOSApp() ? 'iPhone app' : 'web'}, ${rec.status}`
+  const steps = testLog.items.filter((it) => SAFE.has(it.kind)).map((it) => `${it.kind}: ${it.text}`).reverse().join(' | ')
+  report(new Error(`Play it through ${what} (${where}): ${steps}`), 'play-through')
+}
 
 /** The point d metres along a line of [lng, lat] pairs (the last point past the end). Pure. */
 export function along(line, d) {
@@ -75,6 +90,7 @@ export function startAuto({ start, mode = 'run', begin = () => {}, leg = () => n
   audio.answerByVoice = canListen()
   testLog.items.splice(0)
   testLog.on = true
+  reports = 0
   auto.on = true
   auto.note = 'Starting the story'
   logTest('Start', `Play it through, microphone ${audio.answerByVoice ? 'on' : 'off on this phone'}`)
@@ -83,6 +99,7 @@ export function startAuto({ start, mode = 'run', begin = () => {}, leg = () => n
   const t0 = Date.now()
   let started = false
   let stuckSaid = false
+  let quietSaid = false
   try {
     Promise.resolve(begin()).catch((e) => logTest('Problem', `Starting: ${e?.message || e}`))
   } catch (e) { logTest('Problem', `Starting: ${e?.message || e}`) }
@@ -101,15 +118,18 @@ export function startAuto({ start, mode = 'run', begin = () => {}, leg = () => n
       else if (Date.now() - t0 > START_MS) {
         logTest('Problem', rec.status !== 'recording' ? 'The pretend run never started' : 'The story never started')
         auto.note = 'The story didn’t start. See the log'
-        // tell us what the phone got to (step names and sound names only, never places)
-        const SAFE = new Set(['Start', 'Problem', 'Scene', 'Music', 'Passing', 'Effect', 'App', 'Radio']) // never spoken lines or what the mic heard
-        report(new Error(`Play it through did not start: ${testLog.items.filter((it) => SAFE.has(it.kind)).map((it) => `${it.kind}: ${it.text}`).reverse().join(' | ')}`), 'play-through')
+        reportStall('did not start') // what the phone got to
         clearInterval(timer)
         return
       }
       return
     }
     if (rec.status !== 'recording') return
+    // nothing said or played for a long time (and no question waiting): the story has stalled
+    const lastAt = testLog.items[0]?.at || t0
+    if (!view?.ask && Date.now() - lastAt > QUIET_MS) {
+      if (!quietSaid) { quietSaid = true; logTest('Problem', 'Nothing has played for 75 seconds. The story may be stuck'); reportStall('went quiet') }
+    } else if (Date.now() - lastAt < QUIET_MS) quietSaid = false
     // the end: wait for the last words, then finish
     if (!view || view.done || rec.distanceM > MAX_M) {
       // "play the next episode?" gets a quiet no: one story at a time
@@ -122,7 +142,7 @@ export function startAuto({ start, mode = 'run', begin = () => {}, leg = () => n
       return
     }
     if (busy()) { // a line is being said (or the mic is open): hear it all
-      if (!stuckSaid && jobAge() > STUCK_MS) { stuckSaid = true; logTest('Problem', 'One sound has gone for 45 seconds. It may be stuck') }
+      if (!stuckSaid && jobAge() > STUCK_MS) { stuckSaid = true; logTest('Problem', 'One sound has gone for 45 seconds. It may be stuck'); reportStall('has one sound stuck') }
       if (view.ask && audio.answerByVoice) auto.note = 'Listening: say your answer, or tap it'
       return
     }

@@ -88,6 +88,8 @@ export const RUN_PLAYLIST = ['arena-anthem', 'synth-sprint', 'surf-rock-run', 'b
 
 /** The chase music each series brings in when a surge starts. */
 export const CHASE_TRACK = { ember: 'ember-rising', heist: 'spy-chase', quiz: 'big-beat-push', signal: 'signal-pursuit' }
+/** The music bed a series plays quietly under the story, in place of the synthesised score. */
+export const THEME_TRACK = {}
 
 // The newer series bring their own recordings (missions/series)
 for (const s of SERIES) {
@@ -95,6 +97,7 @@ for (const s of SERIES) {
   Object.assign(SFX, s.LIBRARY.sfx)
   Object.assign(TRACKS, s.LIBRARY.tracks)
   if (s.LIBRARY.chase) { CHASE_TRACK[s.SAGA.id] = s.LIBRARY.chase; RUN_PLAYLIST.push(s.LIBRARY.chase) }
+  if (s.LIBRARY.theme) { THEME_TRACK[s.SAGA.id] = s.LIBRARY.theme; RUN_PLAYLIST.push(s.LIBRARY.theme) }
 }
 
 // and every sound sheet's recordings (the first series have no LIBRARY of their own)

@@ -4,6 +4,9 @@
 export const SHEET = {
   series: 'twocities',
   scenes: {
+    // Kuala Lumpur (episode 1): softer than the first recordings, which came out as a wall of hiss
+    'twocities-softrain': { prompt: 'Warm tropical rain at night heard from under a shop awning in Kuala Lumpur: a soft steady patter on canvas, big single drops plopping into puddles, a gutter gurgling, gentle thunder rolling far away, mellow, low and cosy, no harsh hiss, no music, no voices', synth: ['lapping', 'hush'], spots: [['drip', 0.6]] },
+    'twocities-nightriver': { prompt: 'Two rivers meeting in a city at night after rain: calm water lapping against stone banks, drips from trees, a light rail train gliding far off, crickets and a gecko chirping, quiet and still, no hiss, no music, no voices', synth: ['river', 'insects'], spots: [['cricket', 0.2]], around: [['lrt', 0.008]] },
     'twocities-churchnave': { prompt: 'Inside a four hundred year old stone church: a deep hushed echo, footsteps on old tiles, candles flickering, a wooden pew creaking, a choir of birds outside high windows, no music, no voices', synth: ['cave', 'hush'], spots: [['drip', 0.05]] },
     'twocities-walls': { prompt: 'On top of old Spanish colonial city walls at night: a warm wind, old cannons ticking as they cool, city traffic and jeepney horns below, church bells far off, no music, no voices', synth: ['wind', 'traffic'], spots: [['carHorn', 0.03]], around: [['jeepney', 0.01]] },
     'twocities-murals': { prompt: 'A heritage street of old shophouses in George Town, Penang: tourists chatting softly with no clear words, a trishaw bell, a scooter, a cafe espresso machine, sparrows, no music', synth: ['crowd', 'traffic'], spots: [['clink', 0.06]], around: [['motorbike', 0.012], ['twocities-trishaw', 0.008]] },
