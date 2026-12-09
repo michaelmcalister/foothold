@@ -137,6 +137,25 @@ const maheno = scene({
     + '<g transform="rotate(-14 236 140)"><rect x="214" y="126" width="44" height="30" rx="2" fill="#FFF6E2"/><path d="M220 134 h20 M220 140 h26 M220 146 h16" stroke="#C9A97A" stroke-width="2"/><rect x="246" y="130" width="8" height="9" fill="#E5484D"/></g>',
 })
 
+// The Baywalk Mystery: the glass carousel pavilion on Corio Bay at dawn, a
+// row of painted bollards along the Baywalk with one empty spot, and the
+// half circle of the Eastern Beach boardwalk out on the water
+const baywalk = scene({
+  sky: [[0, '#0E2A3F'], [0.5, '#3B6E95'], [0.8, '#F2A97A'], [1, '#FFE1B8']], glow: '#FFE7BF', sun: [230, 226, 36], stars: 18,
+  hills: [[236, 8, '#4A6B7E', 3]], ground: [292, '#1C3B2E'], rim: '#2F9BD6',
+  mark: () => {
+    let s = '<rect x="0" y="244" width="300" height="48" fill="#24577A"/>'
+    s += '<path d="M190 262 a52 20 0 0 1 104 0" stroke="#C9A97A" stroke-width="4" fill="none"/><rect x="238" y="226" width="6" height="34" fill="#C9A97A"/><rect x="232" y="222" width="18" height="5" fill="#C9A97A"/>'
+    s += '<rect x="24" y="196" width="120" height="52" fill="#BFE3F2" opacity="0.55" stroke="#E8F6FC" stroke-width="2"/>'
+    s += '<path d="M24 196 q20 -16 40 0 q20 -16 40 0 q20 -16 40 0" fill="#E8F6FC"/>'
+    for (const x of [44, 64, 84, 104, 124]) s += `<rect x="${x - 3}" y="214" width="6" height="22" fill="#F4EEE2"/><circle cx="${x}" cy="212" r="5" fill="#E5484D"/>`
+    const bollards = [[14, '#E5484D'], [40, '#F6C445'], [66, '#2F9BD6'], [118, '#7BC67E'], [144, '#F08A4B']]
+    for (const [x, c] of bollards) s += `<rect x="${x}" y="284" width="12" height="26" rx="5" fill="${c}"/><circle cx="${x + 6}" cy="280" r="6" fill="#F3D2B3"/>`
+    s += '<ellipse cx="98" cy="310" rx="9" ry="3" fill="#0E2318"/>'
+    return s
+  },
+})
+
 export const COVERS = [
   { saga: 'tiger', draw: tiger },
   { saga: 'mahogany', draw: mahogany },
@@ -151,4 +170,5 @@ export const COVERS = [
   { saga: 'gathering', draw: gathering },
   { saga: 'yourpatch', draw: yourpatch },
   { saga: 'maheno', draw: maheno },
+  { saga: 'baywalk', draw: baywalk },
 ]
