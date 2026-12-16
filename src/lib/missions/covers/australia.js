@@ -137,6 +137,21 @@ const maheno = scene({
     + '<g transform="rotate(-14 236 140)"><rect x="214" y="126" width="44" height="30" rx="2" fill="#FFF6E2"/><path d="M220 134 h20 M220 140 h26 M220 146 h16" stroke="#C9A97A" stroke-width="2"/><rect x="246" y="130" width="8" height="9" fill="#E5484D"/></g>',
 })
 
+// The Fifth Pig: sunrise in Rundle Mall, the two stacked steel spheres, a
+// bronze pig snuffling, and a little knitted pink pig in a red scarf
+const fifthpig = scene({
+  sky: [[0, '#2A1838'], [0.45, '#6A3A6A'], [0.78, '#F28CA0'], [1, '#FFD6B0']], glow: '#FFE0C0', sun: [60, 210, 44],
+  hills: [], ground: [288, '#B8A89A'], rim: '#F28CA0',
+  mark: () => '<path d="M0 288 L0 170 h40 v-30 h36 v30 h30 v118 Z M210 288 V150 h40 v-24 h50 V288 Z" fill="#3A2A44"/>'
+    + '<circle cx="168" cy="236" r="30" fill="#8A7E98"/><circle cx="168" cy="178" r="28" fill="#9A8EA8"/>'
+    + '<ellipse cx="158" cy="224" rx="12" ry="9" fill="#F4ECF4" opacity="0.8"/><ellipse cx="158" cy="166" rx="11" ry="8" fill="#F4ECF4" opacity="0.8"/>'
+    + '<ellipse cx="240" cy="276" rx="26" ry="13" fill="#7A5A3A"/><ellipse cx="268" cy="282" rx="9" ry="7" fill="#7A5A3A"/><path d="M226 266 l4 -9 l5 8 Z" fill="#7A5A3A"/>'
+    + '<rect x="222" y="284" width="5" height="8" fill="#5A4028"/><rect x="250" y="284" width="5" height="8" fill="#5A4028"/>'
+    + '<ellipse cx="60" cy="278" rx="16" ry="11" fill="#F4A8B8"/><circle cx="76" cy="272" r="8" fill="#F4A8B8"/><path d="M70 264 l3 -7 l4 6 Z" fill="#F4A8B8"/><ellipse cx="82" cy="274" rx="3" ry="2.4" fill="#E07A90"/>'
+    + '<path d="M64 270 q6 6 16 4 l-2 10 l-4 -6 Z" fill="#D7263D"/><path d="M44 276 q-6 -6 -2 -10" stroke="#F4A8B8" stroke-width="2" fill="none"/>'
+    + '<rect x="40" y="252" width="12" height="9" rx="1" fill="#FFF6E2" transform="rotate(-12 46 256)"/>',
+})
+
 export const COVERS = [
   { saga: 'tiger', draw: tiger },
   { saga: 'mahogany', draw: mahogany },
@@ -151,4 +166,5 @@ export const COVERS = [
   { saga: 'gathering', draw: gathering },
   { saga: 'yourpatch', draw: yourpatch },
   { saga: 'maheno', draw: maheno },
+  { saga: 'fifthpig', draw: fifthpig },
 ]
