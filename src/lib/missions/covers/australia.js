@@ -137,6 +137,21 @@ const maheno = scene({
     + '<g transform="rotate(-14 236 140)"><rect x="214" y="126" width="44" height="30" rx="2" fill="#FFF6E2"/><path d="M220 134 h20 M220 140 h26 M220 146 h16" stroke="#C9A97A" stroke-width="2"/><rect x="246" y="130" width="8" height="9" fill="#E5484D"/></g>',
 })
 
+// The Gorge Light: dusk in Cataract Gorge, steep cliffs either side, the
+// still Basin with a suspension bridge across it, a peacock on the bank and
+// three gold blinks far up the gorge
+const gorge = scene({
+  sky: [[0, '#0E1A22'], [0.5, '#24404E'], [0.8, '#A8683A'], [1, '#E8B04A']], glow: '#F2C870', sun: [150, 200, 34], stars: 24,
+  hills: [], ground: [296, '#18242A'], rim: '#E8B04A',
+  mark: () => '<path d="M0 296 V110 l30 20 l20 -10 l30 50 l24 40 l18 56 l12 30 Z" fill="#2A3C40"/>'
+    + '<path d="M300 296 V96 l-34 26 l-22 -8 l-26 56 l-22 44 l-16 52 l-10 30 Z" fill="#30444A"/>'
+    + '<path d="M96 262 q54 -10 112 0 l14 34 H84 Z" fill="#1C4656"/><path d="M128 272 h40 M138 282 h26" stroke="#E8B04A" stroke-width="1.5" opacity="0.6"/>'
+    + '<path d="M60 220 V196 M240 214 V190" stroke="#0A1418" stroke-width="4"/>'
+    + '<path d="M60 198 q90 40 180 -6" stroke="#0A1418" stroke-width="2" fill="none"/><path d="M60 220 q90 12 180 -6" stroke="#0A1418" stroke-width="3" fill="none"/>'
+    + [138, 150, 162].map((x) => `<circle cx="${x}" cy="176" r="2.6" fill="#FFE08A"/><circle cx="${x}" cy="176" r="6" fill="#FFE08A" opacity="0.25"/>`).join('')
+    + '<path d="M228 292 q8 -20 18 -22 q4 -12 8 -2 q-2 6 -6 8 q4 12 -2 16 Z" fill="#0A1418"/><path d="M230 290 q-28 -6 -44 4 q22 6 44 0 Z" fill="#0A1418"/><path d="M252 262 l3 -6 M255 264 l5 -4" stroke="#0A1418" stroke-width="1.4"/>',
+})
+
 export const COVERS = [
   { saga: 'tiger', draw: tiger },
   { saga: 'mahogany', draw: mahogany },
@@ -151,4 +166,5 @@ export const COVERS = [
   { saga: 'gathering', draw: gathering },
   { saga: 'yourpatch', draw: yourpatch },
   { saga: 'maheno', draw: maheno },
+  { saga: 'gorge', draw: gorge },
 ]
