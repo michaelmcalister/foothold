@@ -137,6 +137,21 @@ const maheno = scene({
     + '<g transform="rotate(-14 236 140)"><rect x="214" y="126" width="44" height="30" rx="2" fill="#FFF6E2"/><path d="M220 134 h20 M220 140 h26 M220 146 h16" stroke="#C9A97A" stroke-width="2"/><rect x="246" y="130" width="8" height="9" fill="#E5484D"/></g>',
 })
 
+// The Long Jetty: sunrise over a flat bay, the long timber jetty running
+// straight out to the horizon with the observatory at its end, the little
+// train on the boards and a green bottle bobbing in the shallows
+const jetty = scene({
+  sky: [[0, '#0A2230'], [0.5, '#2A6A7E'], [0.8, '#F0B070'], [1, '#FFE0A8']], glow: '#FFE6B0', sun: [92, 196, 40],
+  hills: [], ground: [300, '#E8D6AE'], rim: '#4FC3C7',
+  mark: () => '<rect x="0" y="214" width="300" height="86" fill="#2E7E8A"/><path d="M0 214 h300 v10 h-300 Z" fill="#5AA6A8" opacity="0.6"/>'
+    + '<path d="M30 300 L246 218 L252 218 L72 300 Z" fill="#7A5A3A"/>'
+    + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => { const f = i / 10; const x = 30 + f * 216; const y = 300 - f * 82; const hgt = 18 - f * 14; return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(4 - f * 3).toFixed(1)}" height="${hgt.toFixed(1)}" fill="#4A3220"/>` }).join('')
+    + '<path d="M240 218 v-8 q9 -8 18 0 v8 Z" fill="#E8EEF0"/><rect x="247" y="204" width="4" height="5" fill="#E5484D"/>'
+    + '<g transform="rotate(-21 150 254)"><rect x="136" y="247" width="22" height="9" rx="2" fill="#F2C14E"/><rect x="158" y="243" width="9" height="13" rx="2" fill="#E5484D"/><circle cx="142" cy="257" r="2" fill="#1A1A1A"/><circle cx="162" cy="257" r="2" fill="#1A1A1A"/></g>'
+    + '<g transform="rotate(-24 214 278)"><rect x="206" y="272" width="18" height="8" rx="3" fill="#3FA65A" opacity="0.9"/><rect x="224" y="274" width="5" height="4" fill="#C9A97A"/></g>'
+    + '<path d="M196 284 q18 -6 36 0" stroke="#BFE6E6" stroke-width="1.4" fill="none" opacity="0.7"/>',
+})
+
 export const COVERS = [
   { saga: 'tiger', draw: tiger },
   { saga: 'mahogany', draw: mahogany },
@@ -151,4 +166,5 @@ export const COVERS = [
   { saga: 'gathering', draw: gathering },
   { saga: 'yourpatch', draw: yourpatch },
   { saga: 'maheno', draw: maheno },
+  { saga: 'jetty', draw: jetty },
 ]
